@@ -10,9 +10,10 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
-import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroVisual, Reveal, TiltCard } from "@/components/app/landing-motion";
 import { LanguageSwitcher } from "@/components/app/language-switcher";
+import { localizeHref } from "@/i18n/config";
+import { getTranslations, setRequestLocale } from "@/i18n/server";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -34,7 +35,8 @@ const benefitIcons = [Zap, CircleDollarSign, Search];
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("home");
+  const t = await getTranslations({ locale, namespace: "home" });
+  const homeHref = localizeHref("/", locale);
   const stats = t.raw("stats") as Stat[];
   const steps = t.raw("steps") as ContentCard[];
   const benefits = t.raw("benefits") as ContentCard[];
@@ -45,7 +47,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <div aria-hidden="true" className="site-grain" />
 
       <header className="site-header">
-        <Link aria-label="Craftly" className="brand" href={`/${locale}`}>
+        <Link aria-label="Craftly" className="brand" href={homeHref}>
           <span className="brand-mark">
             <span />
             <span />
@@ -324,7 +326,7 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
 
       <footer className="site-footer">
-        <Link className="brand brand-light" href={`/${locale}`}>
+        <Link className="brand brand-light" href={homeHref}>
           <span className="brand-mark">
             <span />
             <span />

@@ -7,7 +7,7 @@ Modern starter for real projects: secure, fast, multilingual, REST-first.
 - **Next.js 16** + **React 19**
 - **REST API client** with timeout, typed errors, locale header, bearer token support
 - **JWT auth flow** with HTTP-only cookies and refresh endpoint
-- **i18n** with English, Uzbek, Russian routes
+- **i18n** with [next-fast-i18n](https://github.com/Illyism/next-fast-i18n): English, Uzbek, Russian routes, zero runtime dependencies, scoped client messages
 - **Biome** for linting and formatting
 - **Tailwind CSS** + shadcn/ui-style components
 - **Motion** for lightweight UI animations and micro-interactions
@@ -130,12 +130,29 @@ app/[locale]          localized pages and providers
 app/api/auth          JWT auth route handlers
 app/api/health        deployment health check
 components            UI, auth, app components
-i18n                  locale routing and request config
+i18n                  locale config, server helpers and client navigation
 lib/api               REST client
 lib/auth              auth types, cookies, session helpers
 lib/config            env validation
 messages              translation files
 ```
+
+## i18n
+
+Locales live in `i18n/config.ts` (`uz` is the default). URLs follow
+next-fast-i18n's URL-only routing in `proxy.ts`: the default locale has no
+prefix (`/`), other locales do (`/en`, `/ru`), and `/uz/...` is a `308`
+redirect to the unprefixed path.
+
+- Server components: `getTranslations`, `getLocale`, `setRequestLocale` from
+  `@/i18n/server`.
+- Client components: `useTranslations`, `useAppLocale`, `Link`, `useRouter`,
+  `usePathname` from `@/i18n/navigation`.
+- Only `CLIENT_NAMESPACES` are sent to the browser. For a client island that
+  needs another namespace, wrap it with
+  `<I18nMessages messages={await getClientMessages(locale, ["ns"])}>`.
+- Plurals support `=N`, `one`, `other` and `#` only; full ICU forms such as
+  Russian `few`/`many` are not supported.
 
 ## Add REST calls
 

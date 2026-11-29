@@ -1,7 +1,7 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "@/i18n/server";
 
-export default function Loading() {
-  const t = useTranslations("common");
+export default async function Loading() {
+  const t = await getTranslations("common");
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background text-foreground">

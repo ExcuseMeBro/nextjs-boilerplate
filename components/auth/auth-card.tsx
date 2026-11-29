@@ -1,8 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "@/i18n/navigation";
 import { useAuth } from "@/lib/auth/client";
 
 export function AuthCard() {
