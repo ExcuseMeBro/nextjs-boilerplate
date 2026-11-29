@@ -27,39 +27,39 @@
       "title": "Talab bor. To‘siq — murakkablik.",
       "description": "Qimmat agentlik, uzoq muddat va bo‘lingan servislar kichik biznesni ko‘rinmas qoldiradi. Craftly buni bitta oqimga birlashtiradi."
     },
-    "stats": [
-      {
+    "stats": {
+      "one": {
         "value": "70%",
         "label": "O‘zbekistondagi kichik bizneslar hali ham to‘liq online emas"
       },
-      {
+      "two": {
         "value": "84K+",
         "label": "biznes sayt, qidiruv va online to‘lovsiz ishlamoqda"
       },
-      {
+      "three": {
         "value": "10 min",
         "label": "promptdan brendlangan, mobilga tayyor va ishga tushgan saytga"
       }
-    ],
+    },
     "how": {
       "eyebrow": "Bitta oqim",
       "title": "Siz aytasiz. Craftly qolganini bajaradi.",
       "description": "Alohida dizayner, dasturchi va SEO mutaxassisi kerak emas. Bitta prompt — bitta tayyor online biznes."
     },
-    "steps": [
-      {
+    "steps": {
+      "one": {
         "title": "Ayting",
         "description": "Yo‘nalish, uslub va maqsadni oddiy bir jumlada yozing."
       },
-      {
+      "two": {
         "title": "Yaratamiz",
         "description": "AI agentlar matn, dizayn va mobilga mos sahifalarni tayyorlaydi."
       },
-      {
+      "three": {
         "title": "Ishga tushamiz",
         "description": "Domen, SEO va mahalliy to‘lovlar ulangan holda sayt online bo‘ladi."
       }
-    ],
+    },
     "product": {
       "eyebrow": "Mahsulot",
       "title": "Promptdan real saytga.",
@@ -76,20 +76,20 @@
       "title": "Mahalliy bo‘lish — bizning ustunligimiz.",
       "description": "Til, to‘lov va qidiruv birinchi kundan O‘zbekiston bozori uchun ishlaydi."
     },
-    "benefits": [
-      {
+    "benefits": {
+      "one": {
         "title": "10 daqiqada tayyor",
         "description": "Haftalab kutish yo‘q. Kontent, dizayn va deploy bir vaqtda bajariladi."
       },
-      {
+      "two": {
         "title": "Mahalliy to‘lovlar",
         "description": "Payme, Click, Uzum, SMS va Telegram biznesingizga mos oqimda ulanadi."
       },
-      {
+      "three": {
         "title": "Topilishga tayyor",
         "description": "Texnik SEO, metadata, sitemap va Google Business birgalikda ishga tushadi."
       }
-    ],
+    },
     "pricing": {
       "eyebrow": "Oddiy narx",
       "title": "Kutilmagan xarajatsiz.",
@@ -101,14 +101,14 @@
       "setupDescription": "Sayt online bo‘lganda to‘lanadi.",
       "speed": "Taxminan 10 daqiqada live",
       "includedTitle": "Hammasi ichida",
-      "included": [
-        "Brendlangan sayt",
-        "Mobil versiya",
-        "Domen va hosting",
-        "Mahalliy to‘lovlar",
-        "Texnik SEO",
-        "Yangilanish va yordam"
-      ],
+      "included": {
+        "one": "Brendlangan sayt",
+        "two": "Mobil versiya",
+        "three": "Domen va hosting",
+        "four": "Mahalliy to‘lovlar",
+        "five": "Texnik SEO",
+        "six": "Yangilanish va yordam"
+      },
       "action": "Boshlash"
     },
     "closing": {

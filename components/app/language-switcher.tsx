@@ -1,6 +1,6 @@
 "use client";
 
-import { type Locale, LOCALES } from "@/i18n/config";
+import { LOCALES, type Locale } from "@/i18n/config";
 import { Link, useAppLocale, usePathname, useTranslations } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 

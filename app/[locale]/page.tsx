@@ -31,16 +31,27 @@ type Stat = {
 
 const stepIcons = [Sparkles, LayoutTemplate, Globe2];
 const benefitIcons = [Zap, CircleDollarSign, Search];
+const cardKeys = ["one", "two", "three"] as const;
+const includedKeys = ["one", "two", "three", "four", "five", "six"] as const;
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "home" });
   const homeHref = localizeHref("/", locale);
-  const stats = t.raw("stats") as Stat[];
-  const steps = t.raw("steps") as ContentCard[];
-  const benefits = t.raw("benefits") as ContentCard[];
-  const included = t.raw("pricing.included") as string[];
+  const stats: Stat[] = cardKeys.map((key) => ({
+    value: t(`stats.${key}.value`),
+    label: t(`stats.${key}.label`),
+  }));
+  const steps: ContentCard[] = cardKeys.map((key) => ({
+    title: t(`steps.${key}.title`),
+    description: t(`steps.${key}.description`),
+  }));
+  const benefits: ContentCard[] = cardKeys.map((key) => ({
+    title: t(`benefits.${key}.title`),
+    description: t(`benefits.${key}.description`),
+  }));
+  const included = includedKeys.map((key) => t(`pricing.included.${key}`));
 
   return (
     <main className="craftly-site">

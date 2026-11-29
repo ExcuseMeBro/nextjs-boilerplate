@@ -27,39 +27,39 @@
       "title": "Demand is there. Friction is the gap.",
       "description": "High agency costs, slow delivery, and fragmented services keep small businesses invisible. Craftly turns them into one flow."
     },
-    "stats": [
-      {
+    "stats": {
+      "one": {
         "value": "70%",
         "label": "of small businesses in Uzbekistan are still not fully online"
       },
-      {
+      "two": {
         "value": "84K+",
         "label": "businesses operate without a website, search presence, or online payments"
       },
-      {
+      "three": {
         "value": "10 min",
         "label": "from prompt to a branded, mobile-ready, deployed website"
       }
-    ],
+    },
     "how": {
       "eyebrow": "One flow",
       "title": "You describe it. Craftly does the rest.",
       "description": "No separate designer, developer, and SEO specialist. One prompt becomes one complete online business."
     },
-    "steps": [
-      {
+    "steps": {
+      "one": {
         "title": "Prompt",
         "description": "Describe your industry, style, and goal in one simple sentence."
       },
-      {
+      "two": {
         "title": "Create",
         "description": "AI agents write, design, and build every mobile-ready page."
       },
-      {
+      "three": {
         "title": "Launch",
         "description": "Go live with your domain, SEO, and local payments connected."
       }
-    ],
+    },
     "product": {
       "eyebrow": "The product",
       "title": "From prompt to a real website.",
@@ -76,20 +76,20 @@
       "title": "Local by design. Complete by default.",
       "description": "Language, payments, and search work for Uzbekistan from day one."
     },
-    "benefits": [
-      {
+    "benefits": {
+      "one": {
         "title": "Live in 10 minutes",
         "description": "No weeks of waiting. Content, design, and deployment happen in one flow."
       },
-      {
+      "two": {
         "title": "Local payments built in",
         "description": "Payme, Click, Uzum, SMS, and Telegram connect to the way your business works."
       },
-      {
+      "three": {
         "title": "Ready to be found",
         "description": "Technical SEO, metadata, sitemap, and Google Business launch together."
       }
-    ],
+    },
     "pricing": {
       "eyebrow": "Simple pricing",
       "title": "No pricing surprises.",
@@ -101,14 +101,14 @@
       "setupDescription": "Paid when your website goes live.",
       "speed": "Live in about 10 minutes",
       "includedTitle": "Everything included",
-      "included": [
-        "Branded website",
-        "Mobile-ready pages",
-        "Domain and hosting",
-        "Local payments",
-        "Technical SEO",
-        "Updates and support"
-      ],
+      "included": {
+        "one": "Branded website",
+        "two": "Mobile-ready pages",
+        "three": "Domain and hosting",
+        "four": "Local payments",
+        "five": "Technical SEO",
+        "six": "Updates and support"
+      },
       "action": "Get started"
     },
     "closing": {
