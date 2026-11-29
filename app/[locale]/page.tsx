@@ -10,9 +10,10 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
-import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroVisual, Reveal, TiltCard } from "@/components/app/landing-motion";
 import { LanguageSwitcher } from "@/components/app/language-switcher";
+import { localizeHref } from "@/i18n/config";
+import { getTranslations, setRequestLocale } from "@/i18n/server";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -30,22 +31,34 @@ type Stat = {
 
 const stepIcons = [Sparkles, LayoutTemplate, Globe2];
 const benefitIcons = [Zap, CircleDollarSign, Search];
+const cardKeys = ["one", "two", "three"] as const;
+const includedKeys = ["one", "two", "three", "four", "five", "six"] as const;
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("home");
-  const stats = t.raw("stats") as Stat[];
-  const steps = t.raw("steps") as ContentCard[];
-  const benefits = t.raw("benefits") as ContentCard[];
-  const included = t.raw("pricing.included") as string[];
+  const t = await getTranslations({ locale, namespace: "home" });
+  const homeHref = localizeHref("/", locale);
+  const stats: Stat[] = cardKeys.map((key) => ({
+    value: t(`stats.${key}.value`),
+    label: t(`stats.${key}.label`),
+  }));
+  const steps: ContentCard[] = cardKeys.map((key) => ({
+    title: t(`steps.${key}.title`),
+    description: t(`steps.${key}.description`),
+  }));
+  const benefits: ContentCard[] = cardKeys.map((key) => ({
+    title: t(`benefits.${key}.title`),
+    description: t(`benefits.${key}.description`),
+  }));
+  const included = includedKeys.map((key) => t(`pricing.included.${key}`));
 
   return (
     <main className="craftly-site">
       <div aria-hidden="true" className="site-grain" />
 
       <header className="site-header">
-        <Link aria-label="Craftly" className="brand" href={`/${locale}`}>
+        <Link aria-label="Craftly" className="brand" href={homeHref}>
           <span className="brand-mark">
             <span />
             <span />
@@ -324,7 +337,7 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
 
       <footer className="site-footer">
-        <Link className="brand brand-light" href={`/${locale}`}>
+        <Link className="brand brand-light" href={homeHref}>
           <span className="brand-mark">
             <span />
             <span />

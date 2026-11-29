@@ -4,7 +4,10 @@ import { gzipSync } from "node:zlib";
 import next from "next";
 
 // Run against a fresh production build. No browser, credentials, or upstream calls.
-const app = next({ dev: false, hostname: "127.0.0.1" });
+// Next builds its internal origin from `hostname`; NextResponse normalizes loopback
+// rewrite targets to "localhost", so a 127.0.0.1 hostname would turn the locale
+// proxy's default-locale rewrite into an external self-proxy loop.
+const app = next({ dev: false, hostname: "localhost" });
 await app.prepare();
 const server = createServer(app.getRequestHandler());
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -12,7 +15,10 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 try {
   const results = [];
   for (const locale of ["en", "uz", "ru"]) {
-    const response = await fetch(`${origin}/${locale}`);
+    // Default locale (uz) is served without a prefix by next-fast-i18n.
+    const response = await fetch(`${origin}${locale === "uz" ? "/" : `/${locale}`}`, {
+      redirect: "manual",
+    });
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.ok(html.includes(`lang="${locale}"`));
