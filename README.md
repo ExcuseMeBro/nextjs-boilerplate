@@ -151,6 +151,9 @@ redirect to the unprefixed path.
 - Only `CLIENT_NAMESPACES` are sent to the browser. For a client island that
   needs another namespace, wrap it with
   `<I18nMessages messages={await getClientMessages(locale, ["ns"])}>`.
+- Bind the production server to `0.0.0.0` (Docker default) or `localhost`, not
+  `127.0.0.1`: Next.js normalizes loopback rewrite targets to `localhost`, so a
+  `127.0.0.1` bind makes the default-locale rewrite proxy to itself and loop.
 - Plurals support `=N`, `one`, `other` and `#` only; full ICU forms such as
   Russian `few`/`many` are not supported.
 
