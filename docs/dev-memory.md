@@ -39,7 +39,10 @@ node scripts/measure-dev-memory.mjs webpack
   attribute on the homepage in `app/[locale]/page.tsx`. After each change request
   the three pages and their referenced assets, asserting HTTP 200, the expected
   `lang`, and the current probe marker. The source file is restored in a
-  `finally` block.
+  `finally` block, and also on SIGINT, SIGTERM or SIGHUP, which kill the dev
+  server's process group too. A SIGKILL of the harness cannot be handled: check
+  `git status` after one. The harness deletes `.next` first, so do not run it
+  next to a running `bun dev` or a production build you still need.
 - Sample RSS of the whole process tree (CLI, next-server and children) and of the
   `next-server` process every second with `ps`. RSS is resident memory, not
   virtual memory or JS heap.

@@ -3,6 +3,7 @@ import { execFile, spawn } from "node:child_process";
 import { once } from "node:events";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
+import { constants as osConstants } from "node:os";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
 
@@ -15,6 +16,11 @@ import { promisify } from "node:util";
 // The dev server binds "localhost" (not 127.0.0.1): Next.js normalizes loopback
 // rewrite targets to localhost, so a 127.0.0.1 hostname makes the locale proxy's
 // default-locale rewrite proxy to itself and loop. See README.md, i18n section.
+//
+// It deletes `.next` before starting, so do not run it while `bun dev` is running or
+// when you still need an existing production build. Interrupts (SIGINT, SIGTERM,
+// SIGHUP) restore the page source and kill the dev server's process group; a SIGKILL
+// of this script cannot be handled, so check `git status` after one.
 
 const execFileAsync = promisify(execFile);
 
@@ -46,6 +52,37 @@ const nextVersion = JSON.parse(
 const delay = (ms) => new Promise((done) => setTimeout(done, ms));
 
 class LimitError extends Error {}
+
+// Cleanup state for interrupts: the page source to restore and the dev server's
+// process group to kill. Each field is cleared once the normal path has handled it.
+const pending = { originalSource: null, pid: null };
+
+function emergencyCleanup() {
+  if (pending.originalSource !== null) {
+    try {
+      writeFileSync(pagePath, pending.originalSource);
+    } catch (error) {
+      console.error(`could not restore ${PAGE_SOURCE}: ${error.message}`);
+    }
+    pending.originalSource = null;
+  }
+  if (pending.pid !== null) {
+    try {
+      process.kill(-pending.pid, "SIGKILL");
+    } catch {
+      // Group already gone.
+    }
+    pending.pid = null;
+  }
+}
+
+process.on("exit", emergencyCleanup);
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+  process.once(signal, () => {
+    emergencyCleanup();
+    process.exit(128 + osConstants.signals[signal]);
+  });
+}
 
 function checkDeadline(deadline, limitState) {
   if (limitState.aborted) throw new LimitError(limitState.aborted);
@@ -79,6 +116,7 @@ function readProbeSource(source, marker) {
 async function readProcessTable() {
   const { stdout } = await execFileAsync("ps", ["-eo", "pid=,ppid=,rss=,args="], {
     maxBuffer: 16 * 1024 * 1024,
+    timeout: 10 * 1000,
   });
   const rows = [];
   for (const line of stdout.split("\n")) {
@@ -148,7 +186,9 @@ async function getBody(url, timeoutMs = 30 * 1000) {
 function staticAssets(html, origin) {
   const assets = new Set();
   for (const match of html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)) {
-    assets.add(new URL(match[1], origin).href);
+    const url = new URL(match[1], origin);
+    // Only same-origin assets count; an absolute off-origin URL is not this server's.
+    if (url.origin === origin) assets.add(url.href);
   }
   return [...assets];
 }
@@ -209,7 +249,9 @@ async function findReadyOrigin(port, child, deadline, limitState, probeErrors) {
     console.error(`ready probe: ${message}`);
   };
   while (Date.now() < deadline) {
-    checkDeadline(deadline, limitState);
+    // `deadline` here is the startup window, so only the global abort state is checked;
+    // running out of the window falls through to the startup error below.
+    if (limitState.aborted) throw new LimitError(limitState.aborted);
     if (child.exitCode !== null) throw new Error(`dev server exited with code ${child.exitCode}`);
     for (const candidate of candidates) {
       try {
@@ -250,6 +292,7 @@ async function stopProcessGroup(child) {
 
 async function main() {
   const originalSource = readFileSync(pagePath, "utf8");
+  pending.originalSource = originalSource;
   const port = await freePort();
   let origin = null;
   const startedAt = Date.now();
@@ -291,6 +334,7 @@ async function main() {
   await readProcessTable();
 
   const child = spawnDev(port, outputTail);
+  pending.pid = child.pid ?? null;
   sampler = setInterval(() => {
     if (limitState.aborted === null) void takeSample("sample");
   }, SAMPLE_INTERVAL_MS);
@@ -344,9 +388,16 @@ async function main() {
     failure = error;
   } finally {
     if (sampler !== null) clearInterval(sampler);
-    await sampling;
-    writeFileSync(pagePath, originalSource);
-    await stopProcessGroup(child);
+    try {
+      // A hung `ps` must not block cleanup; `ps` itself also has a timeout.
+      await Promise.race([sampling, delay(15 * 1000)]);
+      writeFileSync(pagePath, originalSource);
+      pending.originalSource = null;
+    } finally {
+      // Stop the dev server even if restoring the source failed.
+      await stopProcessGroup(child);
+      pending.pid = null;
+    }
   }
 
   const summary = {
