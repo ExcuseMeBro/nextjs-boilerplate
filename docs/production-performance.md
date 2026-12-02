@@ -46,3 +46,21 @@ session request is unchanged; the script’s session probe is explicit, not evid
 of browser execution. No browser visual/reduced-motion simulation was run. Server
 rendering tests exercise provider context and the strict Motion boundary; production
 HTTP checks cover each locale. No timing improvement is claimed.
+
+## Next.js 16.5 upgrade check
+
+Re-run after upgrading to Next.js 16.5.0, React 19.3.1, motion 14.14.0 and
+next-fast-i18n 0.2.0, on Linux (shared worker, Node 22.23.4, Bun 1.4.4), production
+Turbopack build, locked dependencies:
+
+| Per locale (all three identical) | Next.js 16.5 |
+| --- | ---: |
+| HTML-declared JS bytes | 796,018 |
+| JS bytes, gzip per resource | 254,016 |
+| Unique JS requests | 13 |
+| Document + declared static requests | 15 |
+| Explicit unauthenticated session probe | 1 (401) |
+
+This is not a like-for-like comparison with the table above: the host differs and
+the i18n library changed (next-intl to next-fast-i18n) between the two runs, so the
+difference is not attributed to Next.js 16.5 alone. Same scope limits apply.

@@ -4,7 +4,7 @@ Modern starter for real projects: secure, fast, multilingual, REST-first.
 
 ## What's inside
 
-- **Next.js 16** + **React 19**
+- **Next.js 16.5** + **React 19.3**
 - **REST API client** with timeout, typed errors, locale header, bearer token support
 - **JWT auth flow** with HTTP-only cookies and refresh endpoint
 - **i18n** with [next-fast-i18n](https://github.com/Illyism/next-fast-i18n): English, Uzbek, Russian routes, zero runtime dependencies, scoped client messages
@@ -55,6 +55,7 @@ or
 bun dev          # local dev with Webpack
 bun dev:turbo    # opt in to Turbopack
 bun build        # production build
+bun run analyze  # production build + bundle report (next build --analyze)
 bun start        # run production build
 bun check        # Biome lint + format check
 bun check:write  # auto-fix Biome issues
@@ -70,6 +71,9 @@ memory usage. Next.js 16 defaults to Turbopack, so removing `--turbopack` alone 
 not switch bundlers. Stop the existing dev server before switching commands.
 Production build/start commands are unchanged. This workaround is not proof that
 an upstream memory leak has been fixed; see [memory comparison](docs/dev-memory.md).
+Next.js 16.5 enables Turbopack cache garbage collection (`experimental.turbopackGc`)
+by default; the memory comparison predates it (16.2.4) and has not been re-run, so
+the Webpack default stays until it is re-measured on the affected machine.
 
 ## Bootstrap a new project
 
