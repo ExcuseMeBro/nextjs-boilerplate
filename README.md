@@ -4,7 +4,7 @@ Modern starter for real projects: secure, fast, multilingual, REST-first.
 
 ## What's inside
 
-- **Next.js 16** + **React 19**
+- **Next.js 16.5** + **React 19.3**
 - **REST API client** with timeout, typed errors, locale header, bearer token support
 - **JWT auth flow** with HTTP-only cookies and refresh endpoint
 - **i18n** with [next-fast-i18n](https://github.com/Illyism/next-fast-i18n): English, Uzbek, Russian routes, zero runtime dependencies, scoped client messages
@@ -52,9 +52,10 @@ or
 ## Scripts
 
 ```bash
-bun dev          # local dev with Webpack
-bun dev:turbo    # opt in to Turbopack
+bun dev          # local dev with Turbopack (default)
+bun dev:webpack  # opt out to Webpack
 bun build        # production build
+bun run analyze  # production build + bundle report (next build --analyze)
 bun start        # run production build
 bun check        # Biome lint + format check
 bun check:write  # auto-fix Biome issues
@@ -65,11 +66,12 @@ bun run test     # Bun auth/API/provider tests + Python bootstrap tests
 bun run measure:production # after bun build: local HTTP/static-asset baseline
 ```
 
-Development explicitly uses Webpack as a workaround for reported high Turbopack
-memory usage. Next.js 16 defaults to Turbopack, so removing `--turbopack` alone does
-not switch bundlers. Stop the existing dev server before switching commands.
-Production build/start commands are unchanged. This workaround is not proof that
-an upstream memory leak has been fixed; see [memory comparison](docs/dev-memory.md).
+Turbopack is the development default. It was re-measured on the Linux worker where
+the earlier high memory use was reported: on Next.js 16.5 both runs used less memory
+and compiled faster than Webpack. Use `bun dev:webpack` to opt out on a machine where
+Turbopack misbehaves; stop the existing dev server before switching commands.
+Production build/start commands are unchanged. See the [development memory
+comparison](docs/dev-memory.md) for numbers, method and limits.
 
 ## Bootstrap a new project
 
