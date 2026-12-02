@@ -52,8 +52,8 @@ or
 ## Scripts
 
 ```bash
-bun dev          # local dev with Webpack
-bun dev:turbo    # opt in to Turbopack
+bun dev          # local dev with Turbopack (default)
+bun dev:webpack  # opt out to Webpack
 bun build        # production build
 bun run analyze  # production build + bundle report (next build --analyze)
 bun start        # run production build
@@ -66,14 +66,12 @@ bun run test     # Bun auth/API/provider tests + Python bootstrap tests
 bun run measure:production # after bun build: local HTTP/static-asset baseline
 ```
 
-Development explicitly uses Webpack as a workaround for reported high Turbopack
-memory usage. Next.js 16 defaults to Turbopack, so removing `--turbopack` alone does
-not switch bundlers. Stop the existing dev server before switching commands.
-Production build/start commands are unchanged. This workaround is not proof that
-an upstream memory leak has been fixed; see [memory comparison](docs/dev-memory.md).
-Next.js 16.5 enables Turbopack cache garbage collection (`experimental.turbopackGc`)
-by default; the memory comparison predates it (16.2.4) and has not been re-run, so
-the Webpack default stays until it is re-measured on the affected machine.
+Turbopack is the development default. It was re-measured on the Linux worker where
+the earlier high memory use was reported: on Next.js 16.5 both runs used less memory
+and compiled faster than Webpack. Use `bun dev:webpack` to opt out on a machine where
+Turbopack misbehaves; stop the existing dev server before switching commands.
+Production build/start commands are unchanged. See the [development memory
+comparison](docs/dev-memory.md) for numbers, method and limits.
 
 ## Bootstrap a new project
 

@@ -10,8 +10,8 @@
     "postcss": "^8.5.34"
   },
   "scripts": {
-    "dev": "next dev --webpack",
-    "dev:turbo": "next dev --turbopack",
+    "dev": "next dev",
+    "dev:webpack": "next dev --webpack",
     "build": "next build",
     "analyze": "next build --analyze",
     "start": "next start",
