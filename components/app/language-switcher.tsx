@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
   const t = useTranslations("common");
 
   return (
-    <div className="flex items-center gap-2 rounded-full border bg-background/80 p-1 shadow-sm backdrop-blur">
+    <div className="flex items-center gap-2 rounded-full border bg-background/80 p-1 shadow-xs backdrop-blur-sm">
       <span className="sr-only">{t("language")}</span>
       {LOCALES.map((locale) => (
         <Link

@@ -48,7 +48,7 @@ export function AuthCard() {
   }
 
   return (
-    <section className="rounded-3xl border bg-card p-6 shadow-sm">
+    <section className="rounded-3xl border bg-card p-6 shadow-xs">
       <div className="space-y-2">
         <h2 className="text-xl font-semibold tracking-tight">{t("statusTitle")}</h2>
         <p className="text-sm text-muted-foreground">{loading ? t("loading") : t("loginHint")}</p>
@@ -73,7 +73,7 @@ export function AuthCard() {
             <span>{t("emailLabel")}</span>
             <input
               autoComplete="email"
-              className="w-full rounded-xl border bg-background px-3 py-2 outline-none ring-ring transition focus:ring-2"
+              className="w-full rounded-xl border bg-background px-3 py-2 outline-hidden ring-ring transition focus:ring-2"
               onChange={(event) => setEmail(event.target.value)}
               type="email"
               value={email}
@@ -83,7 +83,7 @@ export function AuthCard() {
             <span>{t("passwordLabel")}</span>
             <input
               autoComplete="current-password"
-              className="w-full rounded-xl border bg-background px-3 py-2 outline-none ring-ring transition focus:ring-2"
+              className="w-full rounded-xl border bg-background px-3 py-2 outline-hidden ring-ring transition focus:ring-2"
               onChange={(event) => setPassword(event.target.value)}
               type="password"
               value={password}
