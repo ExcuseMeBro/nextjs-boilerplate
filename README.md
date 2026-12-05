@@ -9,7 +9,7 @@ Modern starter for real projects: secure, fast, multilingual, REST-first.
 - **JWT auth flow** with HTTP-only cookies and refresh endpoint
 - **i18n** with [next-fast-i18n](https://github.com/Illyism/next-fast-i18n): English, Uzbek, Russian routes, zero runtime dependencies, scoped client messages
 - **Biome** for linting and formatting
-- **Tailwind CSS** + shadcn/ui-style components
+- **Tailwind CSS v4** (CSS-first `@theme` in `styles/globals.css`) + shadcn/ui-style components
 - **Motion** for lightweight UI animations and micro-interactions
 - Secure headers, strict TypeScript, optimized package imports
 

@@ -9,7 +9,7 @@ export default async function NotFound() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <section className="max-w-md rounded-3xl border bg-card p-8 text-center shadow-sm">
+      <section className="max-w-md rounded-3xl border bg-card p-8 text-center shadow-xs">
         <h1 className="text-3xl font-semibold tracking-tight">{t("notFoundTitle")}</h1>
         <p className="mt-3 text-muted-foreground">{t("notFoundDescription")}</p>
         <Button asChild className="mt-6">

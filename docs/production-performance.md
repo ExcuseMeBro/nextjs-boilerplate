@@ -115,3 +115,29 @@ Rejected, each measured on the same build:
 
 Not measured: runtime timing, hydration cost, the post-hydration async request, and
 browser behaviour; no visual/reduced-motion simulation was run for this pass.
+
+## Tailwind CSS v4 / Motion 15 dependency refresh
+
+JS rows: same script and scope; stylesheet row: `wc -c` and `gzip -c | wc -c` of the
+single `.next/static/**/*.css` file. Production Turbopack build, locked dependencies, run on the
+Mac (Node 26.14.0, Bun 1.4.5) because the shared worker did not answer; baseline
+`b40dd51` and candidate built on the same host.
+
+| Per locale (all three identical) | Baseline | Refresh | Delta |
+| --- | ---: | ---: | ---: |
+| HTML-declared JS bytes | 765,129 | 768,332 | +3,203 (+0.42%) |
+| JS bytes, gzip per resource | 246,127 | 248,063 | +1,936 (+0.79%) |
+| Unique JS requests | 13 | 13 | 0 |
+| Document + declared static requests | 15 | 15 | 0 |
+| Global stylesheet, raw / gzip | 37,597 / 9,476 | 44,963 / 10,650 | +7,366 / +1,174 |
+
+The JS delta is Motion 15: the same candidate with `motion@14.14.0` measures
+765,147 / 246,145. Motion 15's async `layout`/`drag` split does not apply here (the
+app only uses `LazyMotion` + `domAnimation`, `m` and value hooks), so its runtime
+improvements are kept at that cost. The CSS delta is Tailwind v4's theme variables
+and `@property` registrations. No timing improvement is claimed.
+
+Intended visual change: in v4 the `font-sans` utility compiles to `var(--font-sans)`,
+the variable `next/font` sets on `<body>` for Manrope, so pages outside `.craftly-site`
+(404, error, loading) now render in Manrope instead of the v3 system stack. Other v3
+defaults are kept in `styles/globals.css` (border colour, button pointer cursor).
