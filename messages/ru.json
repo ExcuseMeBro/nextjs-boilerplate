@@ -121,24 +121,6 @@
       "tagline": "Онлайн-операционная система для локального бизнеса."
     }
   },
-  "auth": {
-    "statusTitle": "Auth session",
-    "loading": "Проверяем session...",
-    "signedOut": "Active session нет.",
-    "signedIn": "Вход выполнен.",
-    "loginHint": "Подключите POST /auth/login на backend, чтобы включить эту форму.",
-    "emailLabel": "Email",
-    "passwordLabel": "Пароль",
-    "loginButton": "Войти",
-    "logoutButton": "Выйти",
-    "loginError": "Вход не выполнен. Проверьте API URL и credentials.",
-    "logoutError": "Выход не выполнен. Попробуйте снова.",
-    "requiredFields": "Email и пароль обязательны."
-  },
-  "client": {
-    "toastButton": "Показать toast",
-    "toastMessage": "Всё готово."
-  },
   "common": {
     "language": "Язык",
     "english": "English",

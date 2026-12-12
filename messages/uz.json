@@ -121,24 +121,6 @@
       "tagline": "Mahalliy bizneslar uchun online operatsion tizim."
     }
   },
-  "auth": {
-    "statusTitle": "Auth session",
-    "loading": "Session tekshirilmoqda...",
-    "signedOut": "Active session yo‘q.",
-    "signedIn": "Kirish bajarildi.",
-    "loginHint": "Bu forma ishlashi uchun backenddagi POST /auth/login endpointini ulang.",
-    "emailLabel": "Email",
-    "passwordLabel": "Parol",
-    "loginButton": "Kirish",
-    "logoutButton": "Chiqish",
-    "loginError": "Kirish muvaffaqiyatsiz. API URL va credentiallarni tekshiring.",
-    "logoutError": "Chiqish muvaffaqiyatsiz. Qayta urinib ko‘ring.",
-    "requiredFields": "Email va parol majburiy."
-  },
-  "client": {
-    "toastButton": "Toast ko‘rsatish",
-    "toastMessage": "Hammasi tayyor."
-  },
   "common": {
     "language": "Til",
     "english": "English",

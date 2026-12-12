@@ -7,7 +7,7 @@ export const DEFAULT_LOCALE: Locale = "uz";
 export const TRAILING_SLASH = false;
 
 /** Namespaces serialized to the browser; everything else stays on the server. */
-export const CLIENT_NAMESPACES = ["common", "auth", "client"] as const;
+export const CLIENT_NAMESPACES = ["common"] as const;
 
 export type Messages = typeof enMessages;
 

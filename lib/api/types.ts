@@ -23,13 +23,6 @@ export type ApiErrorPayload = {
   details?: unknown;
 };
 
-export type PaginatedResponse<T> = {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
-};
-
 export class ApiError extends Error {
   status: number;
   details?: unknown;

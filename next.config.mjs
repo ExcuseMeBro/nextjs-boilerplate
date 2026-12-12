@@ -5,7 +5,7 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   experimental: {
-    optimizePackageImports: ["lucide-react", "sonner", "@tanstack/react-query", "motion"],
+    optimizePackageImports: ["lucide-react", "@tanstack/react-query", "motion"],
   },
   async headers() {
     return [

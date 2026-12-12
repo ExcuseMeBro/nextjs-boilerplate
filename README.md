@@ -131,7 +131,7 @@ Motion feature split and its limits.
 app/[locale]          localized pages and providers
 app/api/auth          JWT auth route handlers
 app/api/health        deployment health check
-components            UI, auth, app components
+components            UI and app components
 i18n                  locale config, server helpers and client navigation
 lib/api               REST client
 lib/auth              auth types, cookies, session helpers

@@ -121,24 +121,6 @@
       "tagline": "The online operating system for local businesses."
     }
   },
-  "auth": {
-    "statusTitle": "Auth session",
-    "loading": "Checking session...",
-    "signedOut": "No active session.",
-    "signedIn": "Signed in.",
-    "loginHint": "Connect POST /auth/login on your backend to enable this form.",
-    "emailLabel": "Email",
-    "passwordLabel": "Password",
-    "loginButton": "Sign in",
-    "logoutButton": "Sign out",
-    "loginError": "Sign-in failed. Check API URL and credentials.",
-    "logoutError": "Sign-out failed. Try again.",
-    "requiredFields": "Email and password are required."
-  },
-  "client": {
-    "toastButton": "Show toast",
-    "toastMessage": "Everything is ready."
-  },
   "common": {
     "language": "Language",
     "english": "English",
