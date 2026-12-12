@@ -61,7 +61,7 @@ bun check        # Biome lint + format check
 bun check:write  # auto-fix Biome issues
 bun typecheck    # TypeScript check
 bun audit        # dependency security audit
-bun run lint     # Biome lint (CI gate)
+bun run lint     # Biome lint
 bun run test     # Bun auth/API/provider tests + Python bootstrap tests
 bun run measure:production # after bun build: local HTTP/static-asset baseline
 ```
@@ -97,15 +97,18 @@ or renames directories. Copy `.env.example` manually only if your target does no
 already exist (`cp -n` above). Each file replacement is atomic; the pair is not a
 filesystem transaction, so review both files after a disk/interruption failure.
 
-## Tests and CI
+## Local verification
 
-Use Node **22.23.4**, Bun **1.4.4**, and Python **3.9+** (CI: **3.13**). The committed GitHub Actions
-workflow runs on pull requests and pushes to `dev`: frozen install, lint, typecheck,
-tests, production build, then production asset measurement. Cache keys include OS,
-architecture, both runtimes and `bun.lock`; cache hits never skip the frozen install.
-Actions are commit-pinned, checkout credentials are not persisted, permissions are
-read-only, and any failed command fails the job. No deployment or production secrets
-are used. The existing Google font build requires outbound access to Google Fonts.
+Use Node **22.23.4**, Bun **1.4.4**, and Python **3.9+**. The build requires access to Google Fonts.
+
+```bash
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test
+bun run build
+bun run measure:production
+```
 
 `bun run test` uses Bun’s built-in runner (no added test dependency). Auth handlers
 run against mocked `fetch` and `next/headers`, but the real API client, validation,
