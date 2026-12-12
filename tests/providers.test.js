@@ -4,7 +4,6 @@ import { MotionConfigContext } from "motion/react";
 import { createElement as h, useContext } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppProviders } from "../app/[locale]/providers";
-import { AnimatedStack } from "../components/app/animated-stack";
 import { HeroVisual, Reveal, TiltCard } from "../components/app/landing-motion";
 import { useAuth } from "../lib/auth/client";
 
@@ -20,7 +19,6 @@ function Probe() {
     Reveal,
     null,
     h(TiltCard, null, "Locale content survives"),
-    h(AnimatedStack, { items: ["One", "Two"] }),
     h(HeroVisual, { launchLabel: "Launch", promptLabel: "Prompt", readyLabel: "Ready" }),
   );
 }

@@ -65,7 +65,9 @@ This is not a like-for-like comparison with the table above: the host differs an
 the i18n library changed (next-intl to next-fast-i18n) between the two runs, so the
 difference is not attributed to Next.js 16.5 alone. Same scope limits apply.
 
-## Next.js 16.5 bundle pass: deferred toaster
+## Next.js 16.5 bundle pass: deferred toaster (historical)
+
+These measurements predate removal of the unused toast demo and Sonner provider.
 
 Measured on the same Linux worker image, production Turbopack build, locked
 dependencies, by the same script and scope as the table above. Baseline source:
